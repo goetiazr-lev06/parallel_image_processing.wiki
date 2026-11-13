@@ -1,7 +1,7 @@
-**# Descripción Del Proyecto.**
+# Descripción Del Proyecto.
 
 
-**# Fases Del Proyecto.**
+# Fases Del Proyecto.
 ## Fase 1.
 Implementación de 4 transformaciones en paralelo con OpenMP.
 *** * inv_hor_color: **
