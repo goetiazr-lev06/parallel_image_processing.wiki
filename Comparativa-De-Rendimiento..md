@@ -10,6 +10,11 @@ La siguiente tabla detalla la arquitectura de procesamiento y los recursos dispo
 | | Equipo 2 | [Por definir] | [Por definir] | [Por definir] | 2 núcleos / 4 hilos |
 | | Equipo 3 | [Por definir] | [Por definir] | [Por definir] | [Por definir] |
 
+### Influencia del Hardware en los Resultados:
+* **Capacidad de Hilos:** Los equipos con mayor número de hilos lógicos permiten una distribución más fina de las celdas de píxeles mediante OpenMP, reduciendo la contención de memoria en bucles anidados grandes.
+* **Memoria RAM y Carga de Lotes:** El procesamiento simultáneo de 10 imágenes de gran formato requiere mantener múltiples búferes dinámicos en memoria simultáneamente; contar con suficiente RAM utilizable evita el uso de paginación en disco (*swap*), manteniendo estables los tiempos de ejecución.
+* **Nota de Rendimiento:** Las variaciones en frecuencia de reloj, arquitectura de hilos y sistema operativo influyen directamente en la velocidad de cómputo observada y en el factor de aceleración (*speedup*) escalable entre nodos.
+
 ## Tiempos De Ejecución Por Función.
 A continuación se registran los tiempos individuales (en segundos) que tardó cada equipo en procesar el lote completo de 10 imágenes de gran formato aplicando de manera independiente cada una de las transformaciones.
 
