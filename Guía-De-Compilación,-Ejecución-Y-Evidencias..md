@@ -22,6 +22,8 @@ Para correr el sistema y medir los tiempos de procesamiento del lote de 10 imág
 ## Windows.
 ### Requisitos Previos.
 ### Comando De Compilación.
+`gcc -fopenmp -O2 px_transform.c -o px_transform.exe -lm`
+`.\px_transform.exe `
 
 # Estructura Del Repositorio.
 Para que el programa localice de forma automática las imágenes de prueba, la jerarquía de archivos en tu repositorio debe organizarse de la siguiente manera:
