@@ -1,4 +1,4 @@
-### Navegación PixFarm
+### Navegación
 
 * [Inicio](Home)
 * [Arquitectura Del Sistema](Arquitectura Del Sistema Y Módulos De Procesamiento.)
