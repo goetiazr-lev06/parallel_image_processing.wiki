@@ -39,8 +39,15 @@ Debido a diferencias en la firma de la función `mkdir` de la librería `<sys/st
 
 **Código original (Linux/POSIX):**
 ```c
-mkdir("resultados_transformaciones", 0777);
-mkdir(dir, 0777);
+    mkdir("resultados_transformaciones", 0777);
+    for (int t = 0; t < NUM_T; t++) {
+        char dir[150];
+        sprintf(dir, "resultados_transformaciones/%s", nombres[t]);
+        mkdir(dir, 0777);
+    }
+
+
+**
 
 # Estructura Del Repositorio.
 Para que el programa localice de forma automática las imágenes de prueba, la jerarquía de archivos en tu repositorio debe organizarse de la siguiente manera:
