@@ -34,6 +34,6 @@ Esta tabla resume el tiempo acumulado total de ejecución de las pruebas y permi
 | Parámetros | Equipo 1 | Equipo 2 | Equipo 3 |
 | :--: | :--: | :--: | :--: |
 | Lote De Prueba | 10 imágenes (>2000x2000 px) | 10 imágenes (>2000x2000 px)  | 10 imágenes (>2000x2000 px) |
-| Tiempo Total Acumulado | 0.4060 s | [Pendiente] | [Pendiente] |
+| Tiempo Total Acumulado | 0.4060 s | 83.4570 s | [Pendiente] |
 
 # Análisis De Resultados.
