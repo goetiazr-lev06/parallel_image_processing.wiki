@@ -46,7 +46,15 @@ Debido a diferencias en la firma de la función `mkdir` de la librería `<sys/st
         mkdir(dir, 0777);
     }
 ```
-
+**Código edición Windows:**
+```c
+    mkdir("resultados_transformaciones");
+    for (int t = 0; t < NUM_T; t++) {
+        char dir[150];
+        sprintf(dir, "resultados_transformaciones/%s", nombres[t]);
+        mkdir(dir);
+    }
+```
 **
 
 # Estructura Del Repositorio.
