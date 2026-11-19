@@ -20,14 +20,14 @@ A continuación se registran los tiempos individuales (en segundos) que tardó c
 
 | # |Transformación | Equipo 1 | Equipo 2 | Equipo 3 |
 | :--: | :--: | :--: | :--: | :--: |
-| 1 |inv_hor_color | 0.1936 s | [Pendiente]  | [Pendiente] |
-| 2 |inv_hor_bn | 0.0697 s | [Pendiente] | [Pendiente] |
-| 3 |inv_ver_color | 0.0674 s | [Pendiente] | [Pendiente] |
-| 4 |inv_ver_bn | 0.0753 s | [Pendiente] | [Pendiente] |
-| 5 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente] |
-| 6 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente] |
-| 7 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente] |
-| 8 | [Pendiente] | [Pendiente] | [Pendiente] | [Pendiente] |
+| 1 |inv_hor_color | 0.1936 s | 1.3090 s  | [Pendiente] |
+| 2 |inv_hor_bn | 0.0697 s | 3.1700 s | [Pendiente] |
+| 3 |inv_ver_color | 0.0674 s | 1.9510 s | [Pendiente] |
+| 4 |inv_ver_bn | 0.0753 s | 2.1670 s | [Pendiente] |
+| 5 | blur_color | [Pendiente] | 32.2830 s | [Pendiente] |
+| 6 | blur_bn | [Pendiente] | 33.9250 s | [Pendiente] |
+| 7 | borde_dx | [Pendiente] | 3.1870 s | [Pendiente] |
+| 8 | borde_dy | [Pendiente] | 5.4650 s | [Pendiente] |
 
 # Comparativa Y Rendimiento Global.
 Esta tabla resume el tiempo acumulado total de ejecución de las pruebas y permite contrastar el comportamiento general y la eficiencia del procesamiento paralelo en los equipos.
