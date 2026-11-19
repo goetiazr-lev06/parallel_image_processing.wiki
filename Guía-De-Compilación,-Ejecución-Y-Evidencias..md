@@ -23,6 +23,7 @@ Para correr el sistema y medir los tiempos de procesamiento del lote de 10 imág
 ### Requisitos Previos.
 ### Comando De Compilación.
 `gcc -fopenmp -O2 px_transform.c -o px_transform.exe -lm`
+### Comando De Ejecución.
 `.\px_transform.exe `
 
 # Estructura Del Repositorio.
