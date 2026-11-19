@@ -20,20 +20,20 @@ A continuación se registran los tiempos individuales (en segundos) que tardó c
 
 | # |Transformación | Equipo 1 | Equipo 2 | Equipo 3 |
 | :--: | :--: | :--: | :--: | :--: |
-| 1 |inv_hor_color | 0.1936 s | 1.3090 s  | [Pendiente] |
-| 2 |inv_hor_bn | 0.0697 s | 3.1700 s | [Pendiente] |
-| 3 |inv_ver_color | 0.0674 s | 1.9510 s | [Pendiente] |
-| 4 |inv_ver_bn | 0.0753 s | 2.1670 s | [Pendiente] |
-| 5 | blur_color | [Pendiente] | 32.2830 s | [Pendiente] |
-| 6 | blur_bn | [Pendiente] | 33.9250 s | [Pendiente] |
-| 7 | borde_dx | [Pendiente] | 3.1870 s | [Pendiente] |
-| 8 | borde_dy | [Pendiente] | 5.4650 s | [Pendiente] |
+| 1 |inv_hor_color | 1.5210 s | 1.3090 s  | [Pendiente] |
+| 2 |inv_hor_bn | 1.4632 s | 3.1700 s | [Pendiente] |
+| 3 |inv_ver_color | 1.5180 s | 1.9510 s | [Pendiente] |
+| 4 |inv_ver_bn | 1.4825 s | 2.1670 s | [Pendiente] |
+| 5 | blur_color | 3.2358 s | 32.2830 s | [Pendiente] |
+| 6 | blur_bn | 2.8798 s | 33.9250 s | [Pendiente] |
+| 7 | borde_dx | 1.2555 s | 3.1870 s | [Pendiente] |
+| 8 | borde_dy | 1.3396 s | 5.4650 s | [Pendiente] |
 
 # Comparativa Y Rendimiento Global.
 Esta tabla resume el tiempo acumulado total de ejecución de las pruebas y permite contrastar el comportamiento general y la eficiencia del procesamiento paralelo en los equipos.
 | Parámetros | Equipo 1 | Equipo 2 | Equipo 3 |
 | :--: | :--: | :--: | :--: |
 | Lote De Prueba | 10 imágenes (>2000x2000 px) | 10 imágenes (>2000x2000 px)  | 10 imágenes (>2000x2000 px) |
-| Tiempo Total Acumulado | 0.4060 s | 83.4570 s | [Pendiente] |
+| Tiempo Total Acumulado | 14.6954 s | 83.4570 s | [Pendiente] |
 
 # Análisis De Resultados.
