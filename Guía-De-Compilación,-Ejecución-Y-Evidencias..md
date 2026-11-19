@@ -20,13 +20,6 @@ Para correr el sistema y medir los tiempos de procesamiento del lote de 10 imág
 `./transform`
 
 ## Windows.
-### Requisitos Previos.
-### Comando De Compilación.
-`gcc -fopenmp -O2 px_transform.c -o px_transform.exe -lm`
-### Comando De Ejecución.
-`.\px_transform.exe `
-
-## Windows.
 
 Para compilar y ejecutar el proyecto de forma nativa en sistemas Windows con soporte multihilo mediante OpenMP, sigue las instrucciones descritas a continuación:
 
@@ -55,6 +48,11 @@ Debido a diferencias en la firma de la función `mkdir` de la librería `<sys/st
         mkdir(dir);
     }
 ```
+
+### Comando De Compilación.
+`gcc -fopenmp -O2 px_transform.c -o px_transform.exe -lm`
+### Comando De Ejecución.
+`.\px_transform.exe `
 **
 
 # Estructura Del Repositorio.
