@@ -143,7 +143,7 @@ Contiene toda la lógica. Sus partes, en el orden en que aparecen en el archivo:
 ```
 Además de los del `.h`, usa `math.h` (`expf`, para el kernel gaussiano) y `sys/stat.h` + `sys/types.h` (`mkdir`, para crear las carpetas de salida).
 
-### rd32
+### `rd32`
 ```c
 static unsigned int rd32(const unsigned char *p){
     return p[0] | (p[1] << 8) | (p[2] << 16) | ((unsigned)p[3] << 24);
@@ -151,7 +151,7 @@ static unsigned int rd32(const unsigned char *p){
 ```
 Junta 4 bytes consecutivos (little endian) en un entero de 32 bits. Cada `<< 8` coloca el byte en su posición. Se usa para leer offset, ancho, alto y compresión del encabezado. Es `static`: solo es visible dentro de este archivo.
 
-### leer_imagen
+### `leer_imagen`
 ```c
 int leer_imagen(const char *nombre, Imagen *img);
 ```
@@ -166,16 +166,174 @@ Devuelve **1** si tuvo **éxito **y **0** si **falló**. Llena la estructura `Im
 |6|`malloc` para el encabezado completo (`offset` bytes), `rewind` y lo lee entero.|
 |7|`malloc` para los píxeles (stride × alto) y los lee de una sola vez con fread.|
 
-
-
-```c
-```
-```c
-```
-```c
-```
-
+### `guardar_imagen`
 
 ```c
+void guardar_imagen(const char *nombre, const Imagen *img, const unsigned char *pix);
 ```
 
+Crea el archivo y escribe:
+* El encabezado original, `img->offset` bytes
+* Los píxeles recibidos en `pix`, `stride × alto` bytes. 
+Como ninguna transformación cambia las dimensiones ni el formato, el encabezado original sigue siendo válido para la salida. Recibe `pix` por separado porque lo que se guarda es el buffer de **resultado**, no los píxeles originales.
+
+### `gris`
+
+```c
+static inline unsigned char gris(const unsigned char *p){
+    return (unsigned char)(0.21 * p[2] + 0.72 * p[1] + 0.07 * p[0]);
+}
+```
+
+Recibe un píxel en orden B,G,R y devuelve su luminosidad. El verde pesa más porque el ojo humano es más sensible a él. La usan todas las transformaciones `_bn` y los bordes.
+
+### Inversiones
+
+Las cuatro paralelizan sobre las filas con `#pragma omp parallel for`.
+
+#### `inv_hor_color`
+Espejo horizontal. El píxel `x` del destino se toma del píxel `ancho-1-x` de la misma fila:
+
+```c
+s = src + y*stride + (ancho-1-x)*bpp;
+d = dst + y*stride + x*bpp;
+memcpy(d, s, bpp);
+```
+
+Al final de cada fila copia el padding original para conservar la estructura del archivo.
+
+#### `inv_hor_bn`
+Igual que la anterior, pero en lugar de copiar calcula `g = gris(s)` y escribe `d[0] = d[1] = d[2] = g`. Si el BMP es de 32 bits, copia también el canal alfa (`d[3] = s[3]`).
+
+#### `inv_ver_color`
+Espejo vertical. La fila `y` del destino es la fila `alto-1-y` del origen, y se copia completa (con padding) con un solo `memcpy`:
+
+```c
+memcpy(dst + y*stride, src + (alto-1-y)*stride, stride);
+```
+
+#### `inv_ver_bn`
+Espejo vertical convirtiendo cada píxel a gris. Recorre la fila de origen `alto-1-y` y escribe en la fila `y`; copia el padding y el alfa.
+
+### Funciones auxiliares de convolución.
+
+Funciones auxiliares que usan el blur y los bordes.
+
+| Función | Qué hace |
+|:--:|--|
+| `clamp_l(v, lo, hi)` | Limita `v` al rango `[lo, hi]`. |
+| `pix_en(img, src, x, y)` | Devuelve un puntero al píxel `(x, y)`. Si las coordenadas caen fuera de la imagen, usa el píxel más cercano del borde (clamp). Así se pueden leer "vecinos" de los píxeles del borde sin salirse de la memoria. |
+| `copiar_padding(img, src, dst, y)` | Copia los bytes de relleno de la fila `y` del origen al destino. |
+
+### Desenfoque (blur)
+
+#### `blur_separable` (interna, `static`)
+
+```c
+static void blur_separable(const Imagen *img, const unsigned char *src,
+                           unsigned char *dst, int bn);
+```
+
+Es la base de las dos funciones de blur. El parámetro `bn` elige color (0) o gris (1).
+
+**1. Kernel gaussiano 1D.** Calcula `2·BLUR_R + 1` pesos (21 con `BLUR_R = 50`) con `sigma = R/2`:
+
+```c
+w[i] = expf(-(i*i) / (2*sigma*sigma));   // y luego se divide entre la suma
+```
+
+Al normalizar, los pesos suman 1, así la imagen no se oscurece ni se aclara.
+
+**2. Dos pasadas.** Un gaussiano 2D equivale a aplicar uno 1D en horizontal y otro en vertical:
+
+| Método | Lecturas por píxel |
+|:--:|:--:|
+| Kernel 2D directo (21×21) | 441 |
+| Dos pasadas 1D | 42 |
+
+* **Pasada horizontal:** cada píxel se reemplaza por el promedio ponderado de sus 21 vecinos de la misma fila. El resultado va a `tmp`, un buffer temporal de `float`.
+* **Pasada vertical:** igual, pero sobre las columnas de `tmp`. Se redondea (`+ 0.5f`) y se escribe en `dst`.
+* En modo `bn`, cada vecino se pasa por `gris()` antes de promediar y `tmp` usa 1 canal en vez de 3.
+
+Se usa `float` en `tmp` para no perder precisión entre pasadas. El tamaño del desenfoque se controla con:
+
+```c
+#define BLUR_R 10   // más grande = más desenfoque y más tiempo
+```
+
+#### `blur_color` y `blur_bn`
+Envoltorios que llaman a `blur_separable(img, src, dst, 0)` y `blur_separable(img, src, dst, 1)`.
+
+### Detección de bordes (Sobel)
+
+Ambas producen una imagen en gris a partir del gris de los vecinos 3×3 de cada píxel (usando `pix_en` para los bordes de la imagen).
+
+#### `borde_dx` (bordes verticales)
+Resta la columna izquierda de la derecha, con la fila central pesando el doble:
+
+```
+ -1  0  +1
+ -2  0  +2
+ -1  0  +1
+```
+
+#### `borde_dy` (bordes horizontales)
+Resta la fila superior de la inferior, con la columna central pesando el doble:
+
+```
+ -1  -2  -1
+  0   0   0
+ +1  +2  +1
+```
+
+**Interpretación del resultado:**
+
+| Zona de la imagen | Valor | Aspecto |
+|:--:|:--:|:--:|
+| Brillo uniforme | cercano a 0 | negro |
+| Cambio brusco de brillo | alto | blanco |
+
+El gradiente puede ser negativo, así que se toma el valor absoluto y se limita a 255.
+
+### `typedef Transformacion` y `main`
+
+```c
+typedef void (*Transformacion)(const Imagen*, const unsigned char*, unsigned char*);
+```
+
+**Define un tipo:** Puntero a función con la forma común de las transformaciones". Permite tratarlas como datos.
+
+#### `main`
+
+Declara dos arreglos paralelos (mismo orden):
+
+```c
+const char *nombres[8] = { "inv_hor_color", ..., "borde_dy" };
+Transformacion funcs[8] = { inv_hor_color, ..., borde_dy };
+```
+
+Flujo:
+
+1. **Crea las carpetas** `resultados_transformaciones/` y una subcarpeta por transformación con `mkdir` (si ya existen, falla sin consecuencias).
+2. **Carga las 10 imágenes** con `leer_imagen` y hace `malloc` de un buffer de salida `dest[i]` para cada una. Si alguna carga falla, termina con código 1.
+3. **Ciclo principal:** para cada transformación `t` y cada imagen `n`:
+   ```c
+   funcs[t](&img[n], img[n].pix, dest[n]);   // transforma
+   guardar_imagen(outpath, &img[n], dest[n]); // guarda en su carpeta
+   ```
+   Mide el tiempo de cada transformación con `omp_get_wtime()` e imprime el resultado.
+4. **Libera la memoria** (`free`) de todo lo reservado.
+
+> **Nota sobre los tiempos:** el tiempo impreso incluye el guardado en disco, no solo el cálculo.
+
+## Uso de `malloc` y gestión de memoria
+
+### ¿Qué es y por qué se usa?
+
+`malloc(n)` pide `n` bytes al **heap** (memoria dinámica) y devuelve un puntero al bloque, o `NULL` si no hay memoria. Cada bloque reservado debe devolverse con `free`; si no, queda ocupado hasta que el programa termina (**fuga de memoria**).
+
+Se usa `malloc` porque:
+
+- El tamaño de las imágenes **se conoce hasta leer el archivo** (depende de `ancho`, `alto` y `bpp`), así que no se puede usar un arreglo de tamaño fijo.
+- Las imágenes son grandes. Un arreglo local (en el *stack*) tiene un límite de pocos MB y provocaría un desbordamiento. El heap permite bloques mucho mayores.
+- Los datos deben seguir vivos después de que termine la función que los crea (`leer_imagen` reserva y `main` usa y libera).
