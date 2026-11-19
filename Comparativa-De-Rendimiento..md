@@ -7,7 +7,7 @@ La siguiente tabla detalla la arquitectura de procesamiento y los recursos dispo
 |ID | Equipo / Nodo | Sistema Operativo / Entorno | Memoria RAM | Procesador | Núcleos Físicos / Hilos Lógicos |
 | :--: | :--:| :--: | :--: | :--: | :--: |
 | | Equipo 1 | Windows 11 (vía WSL/Ubuntu 24.04) | 16 GB (5600 MT/s) | Intel(R) Core(TM) Ultra 7 155H (3.80 GHz), x64 | 16 núcleos / 22 hilos |
-| | Equipo 2 | [Por definir] | [Por definir] | [Por definir] | 2 núcleos / 4 hilos |
+| | Equipo 2 | Windows 11 Home Single Language| 8 GB (2400 MT/s) | AMD Ryzen 3 3250U with Radeon Graphics (2.6 GHz), x64 | 2 núcleos / 4 hilos |
 | | Equipo 3 | [Por definir] | [Por definir] | [Por definir] | [Por definir] |
 
 ### Influencia del Hardware en los Resultados:
