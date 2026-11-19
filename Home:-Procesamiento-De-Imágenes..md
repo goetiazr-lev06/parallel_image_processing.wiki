@@ -9,3 +9,5 @@ Esta primera etapa se enfoca en el procesaiento de un lote de 10 imágenes de gr
 * **inv_hor_bn:** Efecto espejo horizontal combinado con conversión a escala de grises mediante el modelo de luminancia estándar de ponderación cromática (0.21 R + 0.72 G + 0.07 B).
 * **inv_ver_color:** Efecto espejo vertical (inversión en el eje Y) conservando el espacio de color RGB original.
 * **inv_ver_bn:** Efecto espejo vertical combinado con escala de grises estándar.
+
+## Fase 2.
