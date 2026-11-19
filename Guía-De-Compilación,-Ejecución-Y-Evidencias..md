@@ -45,7 +45,7 @@ Debido a diferencias en la firma de la función `mkdir` de la librería `<sys/st
         sprintf(dir, "resultados_transformaciones/%s", nombres[t]);
         mkdir(dir, 0777);
     }
-
+```
 
 **
 
