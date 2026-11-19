@@ -26,6 +26,22 @@ Para correr el sistema y medir los tiempos de procesamiento del lote de 10 imág
 ### Comando De Ejecución.
 `.\px_transform.exe `
 
+## Windows.
+
+Para compilar y ejecutar el proyecto de forma nativa en sistemas Windows con soporte multihilo mediante OpenMP, sigue las instrucciones descritas a continuación:
+
+### Requisitos Previos.
+* Contar con un entorno de compilación compatible con GCC para Windows, como **MinGW-w64** o **MSYS2**, con soporte habilitado para **OpenMP** (`libgomp`).
+* Agregar la ruta de los binarios del compilador (por ejemplo, `C:\msys64\ucrt64\bin` o `C:\MinGW\bin`) a las **Variables de Entorno (`PATH`)** del sistema.
+
+### Ajuste de Compatibilidad en el Código Fuente (`main`).
+Debido a diferencias en la firma de la función `mkdir` de la librería `<sys/stat.h>` / `<direct.h>` entre sistemas POSIX (Linux) y la API de Windows (MinGW), **es necesario eliminar el segundo argumento de permisos (`0777`)** en las llamadas de creación de directorios dentro de la función `main()` antes de compilar:
+
+**Código original (Linux/POSIX):**
+```c
+mkdir("resultados_transformaciones", 0777);
+mkdir(dir, 0777);
+
 # Estructura Del Repositorio.
 Para que el programa localice de forma automática las imágenes de prueba, la jerarquía de archivos en tu repositorio debe organizarse de la siguiente manera:
 
