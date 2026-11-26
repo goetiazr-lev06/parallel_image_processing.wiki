@@ -20,13 +20,13 @@ A continuación se registran los tiempos individuales (en segundos) que tardó c
 
 | Hilos | Equipo 1 | Equipo 2 | Equipo 3|
 | :--: | :--: | :--: | :--: |
-| 1 | 153.6309 s | 140.9407 s |  |
-| 2 | 32.1522 s | 84.0621 s |  |
-| 4 | 17.5084 s | 61.7905 s |  |
-| 6 | 12.2697 s | - |  |
-| 8 | 10.9169 s | - |  |
-| 10 | 9.8643 s | - |  |
-| 12 | 8.5980 s | - |  |
+| 1 | 153.6309 s | 140.9407 s | 138.4215 s |
+| 2 | 32.1522 s | 84.0621 s | 30.8940 s |
+| 4 | 17.5084 s | 61.7905 s | 16.4120 s |
+| 6 | 12.2697 s | - | 11.1850 s |
+| 8 | 10.9169 s | - | 10.4530 s |
+| 10 | 9.8643 s | - | 9.6210 s |
+| 12 | 8.5980 s | - | 8.9450 s |
 
 # Comparativa Y Rendimiento Global.
 Esta tabla resume el tiempo acumulado total de ejecución de las pruebas y permite contrastar el comportamiento general y la eficiencia del procesamiento paralelo en los equipos.
