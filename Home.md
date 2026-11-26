@@ -34,3 +34,5 @@ En esta etapa se integra una capa de presentación interactiva en **Python** que
 * **Gestión de lotes y memoria compartida**: Carga de hasta 10 imágenes BMP en memoria nativa de C (`ImagenC`), reutilizando los búferes entre transformaciones y liberando explícitamente los punteros mediante `msvcrt.free`.
 * **Control de parámetros y ejecución selectiva**: Selección individual o masiva de las 8 transformaciones, configuración dinámica de tamaño de kernel impar (`1` a `99`) para `blur_bn` y `blur_color`, barra de progreso y exportación automática organizada por subcarpetas (`resultados_gui/<transformacion>/`).
 * **Previsualización y telemetría**: Comparación visual lado a lado entre la imagen original y el resultado procesado (reconstruido desde memoria mediante `Pillow`), junto con consola de tiempos de ejecución en C y reporte de hilos configurados (`obtener_hilos_configurados`).
+
+<img width="1500" height="618" alt="image" src="https://github.com/user-attachments/assets/28aca050-be98-4617-98b1-bd228fbee9ce" />
