@@ -20,28 +20,13 @@ A continuación se registran los tiempos individuales (en segundos) que tardó c
 
 | Hilos | Equipo 1 | Equipo 2 | Equipo 3|
 | :--: | :--: | :--: | :--: |
-| 1 | 153.6309 s |  |  |
-| 2 | 32.1522 s |  |  |
-| 3 | 37.1826 s |  |  |
-| 4 |  |  |  |
-| 5 |  |  |  |
-| 6 |  |  |  |
-| 7 |  |  |  |
-| 8 |  |  |  |
-| 9 |  |  |  |
-| 10 |  |  |  |
-
-
-| # |Transformación | Equipo 1 | Equipo 2 | Equipo 3 |
-| :--: | :--: | :--: | :--: | :--: |
-| 1 |inv_hor_color | 1.5210 s | 1.3090 s  | 0.0850 s |
-| 2 |inv_hor_bn | 1.4632 s | 3.1700 s | 0.1190 s |
-| 3 |inv_ver_color | 1.5180 s | 1.9510 s | 0.1000 s |
-| 4 |inv_ver_bn | 1.4825 s | 2.1670 s | 0.1010 s |
-| 5 | blur_color | 3.2358 s | 32.2830 s | 8.0170 s |
-| 6 | blur_bn | 2.8798 s | 33.9250 s | 5.8160 s |
-| 7 | borde_dx | 1.2555 s | 3.1870 s | 0.2810 s |
-| 8 | borde_dy | 1.3396 s | 5.4650 s | 0.2740 s |
+| 1 | 153.6309 s | 140.9407 s |  |
+| 2 | 32.1522 s | 84.0621 s |  |
+| 4 | 17.5084 s | 61.7905 s |  |
+| 6 | 12.2697 s | - |  |
+| 8 | 10.9169 s | - |  |
+| 10 | 9.8643 s | - |  |
+| 12 | 8.5980 s | - |  |
 
 # Comparativa Y Rendimiento Global.
 Esta tabla resume el tiempo acumulado total de ejecución de las pruebas y permite contrastar el comportamiento general y la eficiencia del procesamiento paralelo en los equipos.
