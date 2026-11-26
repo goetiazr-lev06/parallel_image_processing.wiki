@@ -15,7 +15,7 @@ La siguiente tabla detalla la arquitectura de procesamiento y los recursos dispo
 * **Memoria RAM y Carga de Lotes:** El procesamiento simultáneo de 10 imágenes de gran formato requiere mantener múltiples búferes dinámicos en memoria simultáneamente; contar con suficiente RAM utilizable evita el uso de paginación en disco (*swap*), manteniendo estables los tiempos de ejecución.
 * **Nota de Rendimiento:** Las variaciones en frecuencia de reloj, arquitectura de hilos y sistema operativo influyen directamente en la velocidad de cómputo observada y en el factor de aceleración (*speedup*) escalable entre nodos.
 
-## Tiempos De Ejecución Por Función.
+## Tiempos De Ejecución.
 A continuación se registran los tiempos individuales (en segundos) que tardó cada equipo en procesar el lote completo de 10 imágenes de gran formato aplicando de manera independiente cada una de las transformaciones.
 
 | Hilos | Equipo 1 | Equipo 2 | Equipo 3|
