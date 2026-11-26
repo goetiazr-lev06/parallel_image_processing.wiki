@@ -73,9 +73,3 @@ Una vez compilada la librería compartida (`px_transform.dll`) en el mismo direc
 & "$env:LOCALAPPDATA\Programs\Python\Python312-32\python.exe" .\AppTranformacionesAlfa.py
 ```
 
-### Empaquetado Portable (Opcional)
-Para generar un ejecutable `.exe` autónomo que funcione en otras PC sin instalar Python, Pillow ni GCC:
-```powershell
-& "$env:LOCALAPPDATA\Programs\Python\Python312-32\python.exe" -m pip install pyinstaller
-& "$env:LOCALAPPDATA\Programs\Python\Python312-32\python.exe" -m PyInstaller --onefile --windowed --add-data "px_transform.dll;." --name "PX_Transform" .\AppTranformacionesAlfa.py
-```
