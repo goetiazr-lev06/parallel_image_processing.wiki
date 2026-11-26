@@ -1,78 +1,81 @@
-Esta sección proporciona las instrucciones técnicas necesarias para configurar el entorno, compilar de forma modular y ejecutar el sistema de procesamiento paralelo de imágenes, junto con las evidencias de su correcta operación.
+## 1. Requisitos y Comandos de Compilación
 
-# Requisitos Y Comandos De Compilación.
-## Linux o WSL en Windows.
+### Linux o WSL en Windows
 Para compilar el código fuente en entornos Linux o mediante WSL en Windows con soporte completo para multihilos con OpenMP, sigue estos pasos:
-### Requisitos Previos.
+
+#### Requisitos Previos
 Asegúrate de contar con el compilador GCC y las librerías de desarrollo de OpenMP:
-
-`sudo apt update
-sudo apt install -y build-essential libomp-dev`
-
-### Comando De Compilación.
-Como el código está dividido de forma modular (transformaciones.h y px_transform.c), sitúate en la carpeta del proyecto y ejecuta el siguiente comando de compilación con optimización máxima (-O3) y soporte paralelo (-fopenmp):
-
-`gcc -O3 -fopenmp transform.c -o transform`
-
-### Comando De Ejecución.
-Para correr el sistema y medir los tiempos de procesamiento del lote de 10 imágenes de gran formato, ejecuta el binario desde la terminal:
-
-`./transform`
-
-## Windows.
-
-Para compilar y ejecutar el proyecto de forma nativa en sistemas Windows con soporte multihilo mediante OpenMP, sigue las instrucciones descritas a continuación:
-
-### Requisitos Previos.
-* Contar con un entorno de compilación compatible con GCC para Windows, como **MinGW-w64** o **MSYS2**, con soporte habilitado para **OpenMP** (`libgomp`).
-* Agregar la ruta de los binarios del compilador (por ejemplo, `C:\msys64\ucrt64\bin` o `C:\MinGW\bin`) a las **Variables de Entorno (`PATH`)** del sistema.
-
-### Ajuste de Compatibilidad en el Código Fuente (`main`).
-Debido a diferencias en la firma de la función `mkdir` de la librería `<sys/stat.h>` / `<direct.h>` entre sistemas POSIX (Linux) y la API de Windows (MinGW), **es necesario eliminar el segundo argumento de permisos (`0777`)** en las llamadas de creación de directorios dentro de la función `main()` antes de compilar:
-
-**Código original (Linux/POSIX):**
-```c
-    mkdir("resultados_transformaciones", 0777);
-    for (int t = 0; t < NUM_T; t++) {
-        char dir[150];
-        sprintf(dir, "resultados_transformaciones/%s", nombres[t]);
-        mkdir(dir, 0777);
-    }
-```
-**Código edición Windows:**
-```c
-    mkdir("resultados_transformaciones");
-    for (int t = 0; t < NUM_T; t++) {
-        char dir[150];
-        sprintf(dir, "resultados_transformaciones/%s", nombres[t]);
-        mkdir(dir);
-    }
+```bash
+sudo apt update && sudo apt install -y build-essential libomp-dev
 ```
 
-### Comando De Compilación.
-`gcc -fopenmp -O2 px_transform.c -o px_transform.exe -lm`
-### Comando De Ejecución.
-`.\px_transform.exe `
-**
+#### Ajuste de Compatibilidad en el Código Fuente (`main`)
+Como la versión actual del código utiliza la cabecera `<direct.h>` y la función `_mkdir()` nativa de Windows, si compilas en Linux/POSIX deberás reemplazar `<direct.h>` por `<sys/stat.h>` y agregar el segundo argumento de permisos (`0777`) en la creación de directorios:
+```c
+// En Linux / POSIX:
+mkdir("resultados_transformaciones", 0777);
+for (int t = 0; t < NUM_T; t++) {
+    char dir[150];
+    sprintf(dir, "resultados_transformaciones/%s", nombres[t]);
+    mkdir(dir, 0777);
+}
+```
 
-# Estructura Del Repositorio.
-Para que el programa localice de forma automática las imágenes de prueba, la jerarquía de archivos en tu repositorio debe organizarse de la siguiente manera:
+#### Comando de Compilación y Ejecución
+Sitúate en la carpeta del proyecto (`transformaciones.h` y `px_transform.c`) y compila enlazando OpenMP (`-fopenmp`) y la librería matemática (`-lm`):
+```bash
+gcc -O2 -fopenmp px_transform.c -o px_transform -lm
+./px_transform
+```
 
-Entrega1/
-│
-├── transformaciones.h      # Declaraciones y prototipos de funciones
-├── px_transform.c          # Lógica principal, E/S y pruebas con OpenMP
-├── px_transform            # Archivo binario ejecutable (generado tras compilar)
-└── imagenes/               # Carpeta contenedora del lote de prueba
-    ├── img1.bmp
-    ├── img2.bmp
-    ├── img3.bmp
-    ├── img4.bmp
-    ├── img5.bmp
-    ├── img6.bmp
-    ├── img7.bmp
-    ├── img8.bmp
-    ├── img9.bmp
-    └── img10.bmp
+---
 
-# Evidencia Visual De Interfaz Y Ejecución.
+### Windows (Nativo)
+Para compilar y ejecutar el proyecto de forma nativa en sistemas Windows con soporte multihilo mediante OpenMP:
+
+#### Requisitos Previos
+* Contar con un entorno de compilación compatible con GCC de **32 bits (`x86`)** para Windows (como MinGW-w64 o WinLibs UCRT) con soporte habilitado para OpenMP (`libgomp`):
+  ```powershell
+  winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT --architecture x86
+  ```
+* Agregar la ruta de los binarios del compilador (`bin`) a las **Variables de Entorno (`PATH`)** del sistema.
+
+#### Modo 1: Compilar Librería Compartida para la Interfaz Gráfica (`px_transform.dll`)
+Se compila como librería dinámica (`-shared`) con enlazado estático (`-static`) para evitar dependencias externas y con `-DBUILD_LIB` para omitir la función `main()` de consola:
+```powershell
+gcc -shared -O2 -fopenmp -static -DBUILD_LIB px_transform.c -o px_transform.dll -lm
+```
+
+#### Modo 2: Compilar Ejecutable de Consola (`px_transform.exe`)
+El código fuente ya incluye `<direct.h>` y `_mkdir()` listos para Windows. Para generar y correr el binario de terminal sobre el lote de 10 imágenes:
+```powershell
+gcc -fopenmp -O2 px_transform.c -o px_transform.exe -lm
+.\px_transform.exe
+```
+
+---
+
+## 2. Requisitos y Ejecución de la Interfaz Gráfica (GUI)
+
+### Dependencias
+* **Python 3.12 (32 bits) con soporte para `tkinter`:** Debe coincidir con la arquitectura de 32 bits de `px_transform.dll`:
+  ```powershell
+  winget install -e --id Python.Python.3.12 --architecture x86
+  ```
+* **Pillow (PIL):** Utilizada para renderizar las vistas previas en formato `.bmp` dentro de la ventana:
+  ```powershell
+  & "$env:LOCALAPPDATA\Programs\Python\Python312-32\python.exe" -m pip install pillow
+  ```
+
+### Ejecutar la Aplicación
+Una vez compilada la librería compartida (`px_transform.dll`) en el mismo directorio, se ejecuta:
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python312-32\python.exe" .\AppTranformacionesAlfa.py
+```
+
+### Empaquetado Portable (Opcional)
+Para generar un ejecutable `.exe` autónomo que funcione en otras PC sin instalar Python, Pillow ni GCC:
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python312-32\python.exe" -m pip install pyinstaller
+& "$env:LOCALAPPDATA\Programs\Python\Python312-32\python.exe" -m PyInstaller --onefile --windowed --add-data "px_transform.dll;." --name "PX_Transform" .\AppTranformacionesAlfa.py
+```
