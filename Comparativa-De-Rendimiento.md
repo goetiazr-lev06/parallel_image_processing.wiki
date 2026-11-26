@@ -30,13 +30,12 @@ A continuación se registran los tiempos acumulados totales (en segundos) que ta
 
 | Hilos (`NUM_HILOS`) | Equipo 1 (Ultra 7 155H) | Equipo 2 (Ryzen 3 3250U) | Equipo 3 (i7-13620H) |
 | :---: | :---: | :---: | :---: |
-| **1** | 153.6309 s | 140.9407 s | 138.4215 s |
-| **2** | 32.1522 s | 84.0621 s | 30.8940 s |
-| **4** | 17.5084 s | 61.7905 s | 16.4120 s |
-| **6** | 12.2697 s | - | 11.1850 s |
-| **8** | 10.9169 s | - | 10.4530 s |
-| **10** | 9.8643 s | - | 9.6210 s |
-| **12** | 8.5980 s | - | 8.9450 s |
+| **1** | 153.6309 s | 140.9407 s | 45.5638s |
+| **2** | 32.1522 s | 84.0621 s | 23.4111 s |
+| **4** | 17.5084 s | 61.7905 s | 12.5351 s |
+| **6** | 12.2697 s | - | 9.2988 s |
+| **8** | 10.9169 s | - | 8.1744 s |
+| **10** | 9.8643 s | - | 7.5455s |
 
 *(Nota: El Equipo 2 cuenta con un máximo de 4 hilos lógicos por hardware, por lo que no se evaluaron configuraciones superiores a 4 hilos).*
 
