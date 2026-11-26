@@ -4,11 +4,11 @@ Esta sección presenta la metodología de evaluación, las especificaciones de l
 # Tablas Comparativas.
 ## Equipos: Hardware Y Especificaciones.
 La siguiente tabla detalla la arquitectura de procesamiento y los recursos disponibles en cada uno de los nodos o computadoras evaluados por el equipo de trabajo.
-|ID | Equipo / Nodo | Sistema Operativo / Entorno | Memoria RAM | Procesador | Núcleos Físicos / Hilos Lógicos |
-| :--: | :--:| :--: | :--: | :--: | :--: |
-| | Equipo 1 | Windows 11 (vía WSL/Ubuntu 24.04) | 16 GB (5600 MT/s) | Intel(R) Core(TM) Ultra 7 155H (3.80 GHz), x64 | 16 núcleos / 22 hilos |
-| | Equipo 2 | Windows 11 Home Single Language| 8 GB (2400 MT/s) | AMD Ryzen 3 3250U with Radeon Graphics (2.6 GHz), x64 | 2 núcleos / 4 hilos |
-| | Equipo 3 | Windows 11 Home Single Language | 16 GB (5200 MT/s) | 13th Gen Intel(R) Core(TM) i7-13620H (2400 MHz), x64 | 10 núcleos / 16 hilos |
+| Equipo / Nodo | Sistema Operativo / Entorno | Memoria RAM | Procesador | Núcleos Físicos / Hilos Lógicos |
+| :--:| :--: | :--: | :--: | :--: |
+| Equipo 1 | Windows 11 (vía WSL/Ubuntu 24.04) | 16 GB (5600 MT/s) | Intel(R) Core(TM) Ultra 7 155H (3.80 GHz), x64 | 16 núcleos / 22 hilos |
+| Equipo 2 | Windows 11 Home Single Language| 8 GB (2400 MT/s) | AMD Ryzen 3 3250U with Radeon Graphics (2.6 GHz), x64 | 2 núcleos / 4 hilos |
+| Equipo 3 | Windows 11 Home Single Language | 16 GB (5200 MT/s) | 13th Gen Intel(R) Core(TM) i7-13620H (2400 MHz), x64 | 10 núcleos / 16 hilos |
 
 ### Influencia del Hardware en los Resultados:
 * **Capacidad de Hilos:** Los equipos con mayor número de hilos lógicos permiten una distribución más fina de las celdas de píxeles mediante OpenMP, reduciendo la contención de memoria en bucles anidados grandes.
@@ -17,6 +17,20 @@ La siguiente tabla detalla la arquitectura de procesamiento y los recursos dispo
 
 ## Tiempos De Ejecución Por Función.
 A continuación se registran los tiempos individuales (en segundos) que tardó cada equipo en procesar el lote completo de 10 imágenes de gran formato aplicando de manera independiente cada una de las transformaciones.
+
+| Hilos | Equipo 1 | Equipo 2 | Equipo 3|
+| :--: | :--: | :--: | :--: |
+| 1 | 153.6309 s |  |  |
+| 2 | 32.1522 s |  |  |
+| 3 | 37.1826 s |  |  |
+| 4 |  |  |  |
+| 5 |  |  |  |
+| 6 |  |  |  |
+| 7 |  |  |  |
+| 8 |  |  |  |
+| 9 |  |  |  |
+| 10 |  |  |  |
+
 
 | # |Transformación | Equipo 1 | Equipo 2 | Equipo 3 |
 | :--: | :--: | :--: | :--: | :--: |
